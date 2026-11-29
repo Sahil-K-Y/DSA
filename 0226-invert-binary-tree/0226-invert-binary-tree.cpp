@@ -11,15 +11,16 @@
  */
 class Solution {
 public:
-    void helper(TreeNode*root){
+    void dfs(TreeNode*root){
         if(!root)return;
-        swap(root->left,root->right);
-        helper(root->left);
-        helper(root->right);
 
+        swap(root->left,root->right);
+        dfs(root->left);
+        dfs(root->right);
     }
     TreeNode* invertTree(TreeNode* root) {
-        helper(root);
+        if(!root)return nullptr;
+        dfs(root);
         return root;
     }
 };
